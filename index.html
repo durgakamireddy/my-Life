@@ -528,9 +528,36 @@
 
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 220px);
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 220px;
       gap: 10px;
+    }
+
+    .showcase-grid > .tile.featured {
+      grid-column: 4 / span 6;
+      grid-row: 1;
+      transition-delay: 0s;
+    }
+
+    .showcase-grid > .tile:nth-child(2) {
+      grid-column: 1 / span 3;
+      grid-row: 1;
+    }
+
+    .showcase-grid > .tile:nth-child(3) {
+      grid-column: 10 / span 3;
+      grid-row: 1;
+    }
+
+    .showcase-grid > .tile:nth-child(n+4) {
+      grid-row: 2;
+      grid-column: span 4;
+    }
+
+    .tile.featured iframe {
+      width: 200%;
+      height: 200%;
+      transform: scale(.5);
     }
 
     .tile {
@@ -576,9 +603,9 @@
     }
 
     .tile.shrunk iframe {
-      width: 277.78%;
-      height: 277.78%;
-      transform: scale(0.36);
+      width: 416.67%;
+      height: 416.67%;
+      transform: scale(0.24);
     }
 
     .tile-content {
@@ -2069,11 +2096,17 @@
 
       .showcase-grid {
         display: flex;
+        flex-wrap: nowrap;
         gap: 12px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         padding-bottom: 10px;
         scrollbar-width: none;
+      }
+
+      .showcase-grid > .tile.featured {
+        flex: 0 0 78vw;
+        max-width: 340px;
       }
 
       .showcase-grid::-webkit-scrollbar {
@@ -2351,7 +2384,12 @@
     <h2>Things I've <span class="accent">built & shipped</span></h2>
     <div class="showcase-panel">
       <div class="showcase-grid">
-        <div class="tile vertical">
+        <div class="tile featured">
+          <iframe src="https://www.bepart.in/" title="BePart live preview" loading="lazy"
+            referrerpolicy="no-referrer"></iframe>
+          <button class="tile-open" type="button" data-tag="Live" data-title="BePart — Campus Event Ticketing Platform" data-desc="Built BePart, a full-stack campus event ticketing and finance platform where organizers publish events and collect free or paid registrations, students receive QR tickets, and admins review settlements. Includes passwordless email OTP login, Razorpay payments, dynamic forms, coupons, QR check-in, and email/WhatsApp notifications." data-link="https://www.bepart.in/" data-time="Sep 2026 → Dec 2026" data-tech="React, TypeScript, NestJS, Prisma, PostgreSQL, Razorpay">Open ↗</button>
+        </div>
+        <div class="tile shrunk">
           <iframe src="https://sos-ai-web.vercel.app/" title="SOS App live preview" loading="lazy"
             referrerpolicy="no-referrer"></iframe>
           <button class="tile-open" type="button" data-tag="2026" data-title="AI Voice-Activated SOS Safety App" data-desc="Emergency safety app with live GPS tracking, hands-free voice-triggered SOS activation, and instant calling and messaging alerts to emergency contacts when every second counts." data-link="https://sos-ai-web.vercel.app/" data-time="Mar 2026" data-tech="React Native, Node.js, Express, MongoDB, Azure Speech, OpenAI, Twilio">Open ↗</button>
@@ -2368,7 +2406,7 @@
           <button class="tile-open" type="button" data-tag="In progress" data-title="SQLTown" data-desc="Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation." data-link="https://www.sqltown.com/" data-time="Apr 2026" data-tech="React, FastAPI, PostgreSQL">Open ↗</button>
   </div>
         <div class="tile static-info shot">
-          <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fhealnest2026.infinityfree.me%2F?w=800" alt="HealNest preview" loading="lazy" onerror="this.remove()">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20800%20500'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%23e6f7ec'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%239bd8be'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D'h'%20x1%3D'0'%20y1%3D'1'%20x2%3D'1'%20y2%3D'0'%3E%3Cstop%20offset%3D'0'%20stop-color%3D'%232f9e77'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%237fd6b0'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'800'%20height%3D'500'%20fill%3D'url(%23g)'%2F%3E%3Ccircle%20cx%3D'120'%20cy%3D'90'%20r%3D'130'%20fill%3D'%23ffffff'%20opacity%3D'.4'%2F%3E%3Ccircle%20cx%3D'690'%20cy%3D'420'%20r%3D'170'%20fill%3D'%23ffffff'%20opacity%3D'.28'%2F%3E%3Ccircle%20cx%3D'640'%20cy%3D'110'%20r%3D'46'%20fill%3D'%23ffffff'%20opacity%3D'.35'%2F%3E%3Cpath%20d%3D'M400%20350%20C%20315%20292%20272%20234%20298%20184%20C%20324%20134%20386%20144%20400%20196%20C%20414%20144%20476%20134%20502%20184%20C%20528%20234%20485%20292%20400%20350Z'%20fill%3D'url(%23h)'%2F%3E%3Cpath%20d%3D'M400%20350%20C%20372%20276%20372%20224%20400%20180%20C%20428%20224%20428%20276%20400%20350Z'%20fill%3D'%23ffffff'%20opacity%3D'.5'%2F%3E%3Ctext%20x%3D'400'%20y%3D'416'%20text-anchor%3D'middle'%20font-family%3D'Georgia%2C%20serif'%20font-size%3D'42'%20font-style%3D'italic'%20fill%3D'%23145a42'%3EHealNest%3C%2Ftext%3E%3Ctext%20x%3D'400'%20y%3D'450'%20text-anchor%3D'middle'%20font-family%3D'Arial%2C%20sans-serif'%20font-size%3D'17'%20letter-spacing%3D'3'%20fill%3D'%232c7c60'%3EYOUTH%20MENTAL%20WELLNESS%3C%2Ftext%3E%3C%2Fsvg%3E" alt="HealNest preview" loading="lazy" onerror="this.remove()">
           <b>HealNest</b>
           <span>Youth mental wellness platform</span>
           <button class="tile-open" type="button" data-tag="Live" data-title="HealNest" data-desc="Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits." data-link="https://healnest2026.infinityfree.me/" data-time="Jan 2026" data-tech="PHP, HTML, CSS" data-nopreview="1">Open ↗</button>
@@ -2526,19 +2564,79 @@
       <div class="journey-track">
         <div class="journey-group">
           <div class="row lines-3">
-            <div><b>TCS Drive Volunteer</b></div>
-            <p>Volunteered during a TCS recruitment drive, assisting with candidate registration, documentation, venue management, and coordination with the TCS team. Gained exposure to large-scale hiring processes and developed teamwork, communication, and organizational skills.</p>
-            <span>2024</span>
+            <div><b>BePart</b></div>
+            <p>Built BePart, a full-stack campus event ticketing and finance platform where organizers publish events and collect free or paid registrations, students receive QR tickets, and admins review settlements. Includes passwordless email OTP login, Razorpay payments, dynamic forms, coupons, QR check-in, and email/WhatsApp notifications.</p>
+            <span>Sep 2026 → Dec 2026</span>
           </div>
           <div class="row lines-3">
-            <div><b>YES+ Program</b></div>
-            <p>Completed the YES+ personal development program through the PAIE Cell, which focused on communication, leadership, confidence building, critical thinking, teamwork, and real-world skill development through workshops and hands-on activities.</p>
-            <span>2025</span>
+            <div><b>Mobile App Developer Intern</b></div>
+            <p>Working as a Mobile App Developer Intern at PYNYX Private Limited, contributing to production mobile applications, fixing real bugs, implementing new features, and learning how teams design, review, and release software in a professional environment.</p>
+            <span>Sep 2026 → Present</span>
           </div>
           <div class="row lines-3">
-            <div><b>Vedic Vision 2K25</b></div>
-            <p>Volunteered and participated in Vedic Vision 2K25, a national-level hackathon with nearly 500 participants. Supported event coordination, participant onboarding, scheduling, and on-ground operations, and also networked with students, mentors, and industry experts.</p>
-            <span>2025</span>
+            <div><b>Urban Intelligence Platform</b></div>
+            <p>Developed an AI-powered urban intelligence platform during a CSI-organised hackathon, using public transport buses as mobile sensing units to detect potholes, damaged roads, waterlogging, and other road issues. Integrated AI detection, GPS data, and an admin dashboard for incident management. Won First Prize.</p>
+            <span>Sep 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>SIH Internal Hackathon – Urban Platform</b></div>
+            <p>Participated in the Smart India Hackathon (SIH) internal hackathon, where our team developed an AI-powered urban intelligence platform to detect road issues and support urban problem resolution. Gained experience in teamwork, problem solving, and rapid prototyping.</p>
+            <span>Sep 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Hostel Management Platform</b></div>
+            <p>Developed a hostel management platform to streamline hostel operations including room allocation, student records, outing requests, complaint management, attendance tracking, and food menu handling. Built to improve communication between students and hostel administration.</p>
+            <span>Aug 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>AI Idea Pitching</b></div>
+            <p>Won Second Prize in an AI idea pitching competition by presenting a platform for nurseries to help them reach more customers, improve their business, and contribute to education and green initiatives. Received valuable feedback from industry experts and mentors.</p>
+            <span>Jul 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>DeepTech DSA Bootcamp</b></div>
+            <p>Completed a national-level DeepTech DSA bootcamp from May 1 to May 30, covering advanced data structures, algorithms, problem-solving techniques, and real-world applications. Gained hands-on practice through coding challenges, contests, and expert-led sessions.</p>
+            <span>May 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>ML Forge</b></div>
+            <p>Built ML Forge, an all-in-one Python machine learning library that simplifies common ML workflows. It includes modules for data preprocessing, model training, evaluation, and visualization, making it a reusable and beginner-friendly toolkit for ML learners and developers.</p>
+            <span>May 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>SQLTown</b></div>
+            <p>Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation.</p>
+            <span>Apr 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Udbhav Hackathon — AI SOS</b></div>
+            <p>Participated in the Udbhav Hackathon organised by the Computer Society of India (CSI). Built an AI-powered voice-activated SOS application with live GPS tracking and instant alerts to emergency contacts, focusing on user safety and quick response in critical situations.</p>
+            <span>Mar 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>S R K R Orator Championship</b></div>
+            <p>Reached the semi-finals of the SRKR Orator Championship, competing with talented speakers and developing my public speaking, analytical thinking, and presentation skills.</p>
+            <span>Mar 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Skill Mela</b></div>
+            <p>Organised a two-day Skill Mela, a skill development programme featuring workshops on AI tools, DSA, Photoshop, GitHub, and vibe coding, along with cultural activities. Also served as a resource person, explaining different technical domains and guiding students on learning paths and career opportunities.</p>
+            <span>Feb 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Jaitra</b></div>
+            <p>Contributed to organising Jaitra, the annual college sports fest, including event planning, coordination with teams, managing schedules, and on-ground support for various sports events. Helped in creating an engaging and energetic experience for participants.</p>
+            <span>Jan 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>HealNest</b></div>
+            <p>Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits.</p>
+            <span>Jan 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Balotsavam</b></div>
+            <p>Organised and anchored Balotsavam, a college programme for children, aimed at giving them a platform to showcase their talents. Handled event planning, participant coordination, stage hosting, and overall execution, making it a memorable experience for both children and students.</p>
+            <span>Dec 2025</span>
           </div>
           <div class="row lines-3">
             <div><b>SIH Internal Hackathon – Jharkhand Tourism Platform</b></div>
@@ -2551,91 +2649,96 @@
             <span>Aug 2025</span>
           </div>
           <div class="row lines-3">
-            <div><b>Balotsavam</b></div>
-            <p>Organised and anchored Balotsavam, a college programme for children, aimed at giving them a platform to showcase their talents. Handled event planning, participant coordination, stage hosting, and overall execution, making it a memorable experience for both children and students.</p>
-            <span>Dec 2025</span>
+            <div><b>Vedic Vision 2K25</b></div>
+            <p>Volunteered and participated in Vedic Vision 2K25, a national-level hackathon with nearly 500 participants. Supported event coordination, participant onboarding, scheduling, and on-ground operations, and also networked with students, mentors, and industry experts.</p>
+            <span>2025</span>
           </div>
           <div class="row lines-3">
-            <div><b>HealNest</b></div>
-            <p>Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits.</p>
-            <span>Jan 2026</span>
+            <div><b>YES+ Program</b></div>
+            <p>Completed the YES+ personal development program through the PAIE Cell, which focused on communication, leadership, confidence building, critical thinking, teamwork, and real-world skill development through workshops and hands-on activities.</p>
+            <span>2025</span>
           </div>
           <div class="row lines-3">
-            <div><b>Jaitra</b></div>
-            <p>Contributed to organising Jaitra, the annual college sports fest, including event planning, coordination with teams, managing schedules, and on-ground support for various sports events. Helped in creating an engaging and energetic experience for participants.</p>
-            <span>Jan 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Skill Mela</b></div>
-            <p>Organised a two-day Skill Mela, a skill development programme featuring workshops on AI tools, DSA, Photoshop, GitHub, and vibe coding, along with cultural activities. Also served as a resource person, explaining different technical domains and guiding students on learning paths and career opportunities.</p>
-            <span>Feb 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>S R K R Orator Championship</b></div>
-            <p>Reached the semi-finals of the SRKR Orator Championship, competing with talented speakers and developing my public speaking, analytical thinking, and presentation skills.</p>
-            <span>Mar 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Udbhav Hackathon — AI SOS</b></div>
-            <p>Participated in the Udbhav Hackathon organised by the Computer Society of India (CSI). Built an AI-powered voice-activated SOS application with live GPS tracking and instant alerts to emergency contacts, focusing on user safety and quick response in critical situations.</p>
-            <span>Mar 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>SQLTown</b></div>
-            <p>Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation.</p>
-            <span>Apr 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>ML Forge</b></div>
-            <p>Built ML Forge, an all-in-one Python machine learning library that simplifies common ML workflows. It includes modules for data preprocessing, model training, evaluation, and visualization, making it a reusable and beginner-friendly toolkit for ML learners and developers.</p>
-            <span>May 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>DeepTech DSA Bootcamp</b></div>
-            <p>Completed a national-level DeepTech DSA bootcamp from May 1 to May 30, covering advanced data structures, algorithms, problem-solving techniques, and real-world applications. Gained hands-on practice through coding challenges, contests, and expert-led sessions.</p>
-            <span>May 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>AI Idea Pitching</b></div>
-            <p>Won Second Prize in an AI idea pitching competition by presenting a platform for nurseries to help them reach more customers, improve their business, and contribute to education and green initiatives. Received valuable feedback from industry experts and mentors.</p>
-            <span>Jul 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Hostel Management Platform</b></div>
-            <p>Developed a hostel management platform to streamline hostel operations including room allocation, student records, outing requests, complaint management, attendance tracking, and food menu handling. Built to improve communication between students and hostel administration.</p>
-            <span>Aug 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>SIH Internal Hackathon – Urban Platform</b></div>
-            <p>Participated in the Smart India Hackathon (SIH) internal hackathon, where our team developed an AI-powered urban intelligence platform to detect road issues and support urban problem resolution. Gained experience in teamwork, problem solving, and rapid prototyping.</p>
-            <span>Sep 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Urban Intelligence Platform</b></div>
-            <p>Developed an AI-powered urban intelligence platform during a CSI-organised hackathon, using public transport buses as mobile sensing units to detect potholes, damaged roads, waterlogging, and other road issues. Integrated AI detection, GPS data, and an admin dashboard for incident management. Won First Prize.</p>
-            <span>Sep 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Mobile App Developer Intern</b></div>
-            <p>Working as a Mobile App Developer Intern at PYNYX Private Limited, contributing to production mobile applications, fixing real bugs, implementing new features, and learning how teams design, review, and release software in a professional environment.</p>
-            <span>Sep 2026 → Present</span>
+            <div><b>TCS Drive Volunteer</b></div>
+            <p>Volunteered during a TCS recruitment drive, assisting with candidate registration, documentation, venue management, and coordination with the TCS team. Gained exposure to large-scale hiring processes and developed teamwork, communication, and organizational skills.</p>
+            <span>2024</span>
           </div>
         </div>
         <div class="journey-group" aria-hidden="true">
           <div class="row lines-3">
-            <div><b>TCS Drive Volunteer</b></div>
-            <p>Volunteered during a TCS recruitment drive, assisting with candidate registration, documentation, venue management, and coordination with the TCS team. Gained exposure to large-scale hiring processes and developed teamwork, communication, and organizational skills.</p>
-            <span>2024</span>
+            <div><b>BePart</b></div>
+            <p>Built BePart, a full-stack campus event ticketing and finance platform where organizers publish events and collect free or paid registrations, students receive QR tickets, and admins review settlements. Includes passwordless email OTP login, Razorpay payments, dynamic forms, coupons, QR check-in, and email/WhatsApp notifications.</p>
+            <span>Sep 2026 → Dec 2026</span>
           </div>
           <div class="row lines-3">
-            <div><b>YES+ Program</b></div>
-            <p>Completed the YES+ personal development program through the PAIE Cell, which focused on communication, leadership, confidence building, critical thinking, teamwork, and real-world skill development through workshops and hands-on activities.</p>
-            <span>2025</span>
+            <div><b>Mobile App Developer Intern</b></div>
+            <p>Working as a Mobile App Developer Intern at PYNYX Private Limited, contributing to production mobile applications, fixing real bugs, implementing new features, and learning how teams design, review, and release software in a professional environment.</p>
+            <span>Sep 2026 → Present</span>
           </div>
           <div class="row lines-3">
-            <div><b>Vedic Vision 2K25</b></div>
-            <p>Volunteered and participated in Vedic Vision 2K25, a national-level hackathon with nearly 500 participants. Supported event coordination, participant onboarding, scheduling, and on-ground operations, and also networked with students, mentors, and industry experts.</p>
-            <span>2025</span>
+            <div><b>Urban Intelligence Platform</b></div>
+            <p>Developed an AI-powered urban intelligence platform during a CSI-organised hackathon, using public transport buses as mobile sensing units to detect potholes, damaged roads, waterlogging, and other road issues. Integrated AI detection, GPS data, and an admin dashboard for incident management. Won First Prize.</p>
+            <span>Sep 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>SIH Internal Hackathon – Urban Platform</b></div>
+            <p>Participated in the Smart India Hackathon (SIH) internal hackathon, where our team developed an AI-powered urban intelligence platform to detect road issues and support urban problem resolution. Gained experience in teamwork, problem solving, and rapid prototyping.</p>
+            <span>Sep 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Hostel Management Platform</b></div>
+            <p>Developed a hostel management platform to streamline hostel operations including room allocation, student records, outing requests, complaint management, attendance tracking, and food menu handling. Built to improve communication between students and hostel administration.</p>
+            <span>Aug 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>AI Idea Pitching</b></div>
+            <p>Won Second Prize in an AI idea pitching competition by presenting a platform for nurseries to help them reach more customers, improve their business, and contribute to education and green initiatives. Received valuable feedback from industry experts and mentors.</p>
+            <span>Jul 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>DeepTech DSA Bootcamp</b></div>
+            <p>Completed a national-level DeepTech DSA bootcamp from May 1 to May 30, covering advanced data structures, algorithms, problem-solving techniques, and real-world applications. Gained hands-on practice through coding challenges, contests, and expert-led sessions.</p>
+            <span>May 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>ML Forge</b></div>
+            <p>Built ML Forge, an all-in-one Python machine learning library that simplifies common ML workflows. It includes modules for data preprocessing, model training, evaluation, and visualization, making it a reusable and beginner-friendly toolkit for ML learners and developers.</p>
+            <span>May 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>SQLTown</b></div>
+            <p>Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation.</p>
+            <span>Apr 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Udbhav Hackathon — AI SOS</b></div>
+            <p>Participated in the Udbhav Hackathon organised by the Computer Society of India (CSI). Built an AI-powered voice-activated SOS application with live GPS tracking and instant alerts to emergency contacts, focusing on user safety and quick response in critical situations.</p>
+            <span>Mar 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>S R K R Orator Championship</b></div>
+            <p>Reached the semi-finals of the SRKR Orator Championship, competing with talented speakers and developing my public speaking, analytical thinking, and presentation skills.</p>
+            <span>Mar 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Skill Mela</b></div>
+            <p>Organised a two-day Skill Mela, a skill development programme featuring workshops on AI tools, DSA, Photoshop, GitHub, and vibe coding, along with cultural activities. Also served as a resource person, explaining different technical domains and guiding students on learning paths and career opportunities.</p>
+            <span>Feb 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Jaitra</b></div>
+            <p>Contributed to organising Jaitra, the annual college sports fest, including event planning, coordination with teams, managing schedules, and on-ground support for various sports events. Helped in creating an engaging and energetic experience for participants.</p>
+            <span>Jan 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>HealNest</b></div>
+            <p>Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits.</p>
+            <span>Jan 2026</span>
+          </div>
+          <div class="row lines-3">
+            <div><b>Balotsavam</b></div>
+            <p>Organised and anchored Balotsavam, a college programme for children, aimed at giving them a platform to showcase their talents. Handled event planning, participant coordination, stage hosting, and overall execution, making it a memorable experience for both children and students.</p>
+            <span>Dec 2025</span>
           </div>
           <div class="row lines-3">
             <div><b>SIH Internal Hackathon – Jharkhand Tourism Platform</b></div>
@@ -2648,74 +2751,19 @@
             <span>Aug 2025</span>
           </div>
           <div class="row lines-3">
-            <div><b>Balotsavam</b></div>
-            <p>Organised and anchored Balotsavam, a college programme for children, aimed at giving them a platform to showcase their talents. Handled event planning, participant coordination, stage hosting, and overall execution, making it a memorable experience for both children and students.</p>
-            <span>Dec 2025</span>
+            <div><b>Vedic Vision 2K25</b></div>
+            <p>Volunteered and participated in Vedic Vision 2K25, a national-level hackathon with nearly 500 participants. Supported event coordination, participant onboarding, scheduling, and on-ground operations, and also networked with students, mentors, and industry experts.</p>
+            <span>2025</span>
           </div>
           <div class="row lines-3">
-            <div><b>HealNest</b></div>
-            <p>Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits.</p>
-            <span>Jan 2026</span>
+            <div><b>YES+ Program</b></div>
+            <p>Completed the YES+ personal development program through the PAIE Cell, which focused on communication, leadership, confidence building, critical thinking, teamwork, and real-world skill development through workshops and hands-on activities.</p>
+            <span>2025</span>
           </div>
           <div class="row lines-3">
-            <div><b>Jaitra</b></div>
-            <p>Contributed to organising Jaitra, the annual college sports fest, including event planning, coordination with teams, managing schedules, and on-ground support for various sports events. Helped in creating an engaging and energetic experience for participants.</p>
-            <span>Jan 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Skill Mela</b></div>
-            <p>Organised a two-day Skill Mela, a skill development programme featuring workshops on AI tools, DSA, Photoshop, GitHub, and vibe coding, along with cultural activities. Also served as a resource person, explaining different technical domains and guiding students on learning paths and career opportunities.</p>
-            <span>Feb 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>S R K R Orator Championship</b></div>
-            <p>Reached the semi-finals of the SRKR Orator Championship, competing with talented speakers and developing my public speaking, analytical thinking, and presentation skills.</p>
-            <span>Mar 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Udbhav Hackathon — AI SOS</b></div>
-            <p>Participated in the Udbhav Hackathon organised by the Computer Society of India (CSI). Built an AI-powered voice-activated SOS application with live GPS tracking and instant alerts to emergency contacts, focusing on user safety and quick response in critical situations.</p>
-            <span>Mar 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>SQLTown</b></div>
-            <p>Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation.</p>
-            <span>Apr 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>ML Forge</b></div>
-            <p>Built ML Forge, an all-in-one Python machine learning library that simplifies common ML workflows. It includes modules for data preprocessing, model training, evaluation, and visualization, making it a reusable and beginner-friendly toolkit for ML learners and developers.</p>
-            <span>May 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>DeepTech DSA Bootcamp</b></div>
-            <p>Completed a national-level DeepTech DSA bootcamp from May 1 to May 30, covering advanced data structures, algorithms, problem-solving techniques, and real-world applications. Gained hands-on practice through coding challenges, contests, and expert-led sessions.</p>
-            <span>May 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>AI Idea Pitching</b></div>
-            <p>Won Second Prize in an AI idea pitching competition by presenting a platform for nurseries to help them reach more customers, improve their business, and contribute to education and green initiatives. Received valuable feedback from industry experts and mentors.</p>
-            <span>Jul 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Hostel Management Platform</b></div>
-            <p>Developed a hostel management platform to streamline hostel operations including room allocation, student records, outing requests, complaint management, attendance tracking, and food menu handling. Built to improve communication between students and hostel administration.</p>
-            <span>Aug 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>SIH Internal Hackathon – Urban Platform</b></div>
-            <p>Participated in the Smart India Hackathon (SIH) internal hackathon, where our team developed an AI-powered urban intelligence platform to detect road issues and support urban problem resolution. Gained experience in teamwork, problem solving, and rapid prototyping.</p>
-            <span>Sep 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Urban Intelligence Platform</b></div>
-            <p>Developed an AI-powered urban intelligence platform during a CSI-organised hackathon, using public transport buses as mobile sensing units to detect potholes, damaged roads, waterlogging, and other road issues. Integrated AI detection, GPS data, and an admin dashboard for incident management. Won First Prize.</p>
-            <span>Sep 2026</span>
-          </div>
-          <div class="row lines-3">
-            <div><b>Mobile App Developer Intern</b></div>
-            <p>Working as a Mobile App Developer Intern at PYNYX Private Limited, contributing to production mobile applications, fixing real bugs, implementing new features, and learning how teams design, review, and release software in a professional environment.</p>
-            <span>Sep 2026 → Present</span>
+            <div><b>TCS Drive Volunteer</b></div>
+            <p>Volunteered during a TCS recruitment drive, assisting with candidate registration, documentation, venue management, and coordination with the TCS team. Gained exposure to large-scale hiring processes and developed teamwork, communication, and organizational skills.</p>
+            <span>2024</span>
           </div>
         </div>
       </div>
@@ -2823,25 +2871,26 @@
     })();
     (function () {
       var DATA = [
-        { title: 'TCS Drive Volunteer', desc: "Volunteered during a TCS recruitment drive, assisting with candidate registration, documentation, venue management, and coordination with the TCS team. Gained exposure to large-scale hiring processes and developed teamwork, communication, and organizational skills.", time: '2024' },
-        { title: 'YES+ Program', desc: "Completed the YES+ personal development program through the PAIE Cell, which focused on communication, leadership, confidence building, critical thinking, teamwork, and real-world skill development through workshops and hands-on activities.", time: '2025' },
-        { title: 'Vedic Vision 2K25', desc: "Volunteered and participated in Vedic Vision 2K25, a national-level hackathon with nearly 500 participants. Supported event coordination, participant onboarding, scheduling, and on-ground operations, and also networked with students, mentors, and industry experts.", time: '2025' },
+        { title: 'BePart', desc: "Built BePart, a full-stack campus event ticketing and finance platform where organizers publish events and collect free or paid registrations, students receive QR tickets, and admins review settlements. Includes passwordless email OTP login, Razorpay payments, dynamic forms, coupons, QR check-in, and email/WhatsApp notifications.", time: 'Sep 2026 → Dec 2026' },
+        { title: 'Mobile App Developer Intern', desc: "Working as a Mobile App Developer Intern at PYNYX Private Limited, contributing to production mobile applications, fixing real bugs, implementing new features, and learning how teams design, review, and release software in a professional environment.", time: 'Sep 2026 → Present' },
+        { title: 'Urban Intelligence Platform', desc: "Developed an AI-powered urban intelligence platform during a CSI-organised hackathon, using public transport buses as mobile sensing units to detect potholes, damaged roads, waterlogging, and other road issues. Integrated AI detection, GPS data, and an admin dashboard for incident management. Won First Prize.", time: 'Sep 2026' },
+        { title: 'SIH Internal Hackathon – Urban Platform', desc: "Participated in the Smart India Hackathon (SIH) internal hackathon, where our team developed an AI-powered urban intelligence platform to detect road issues and support urban problem resolution. Gained experience in teamwork, problem solving, and rapid prototyping.", time: 'Sep 2026' },
+        { title: 'Hostel Management Platform', desc: "Developed a hostel management platform to streamline hostel operations including room allocation, student records, outing requests, complaint management, attendance tracking, and food menu handling. Built to improve communication between students and hostel administration.", time: 'Aug 2026' },
+        { title: 'AI Idea Pitching', desc: "Won Second Prize in an AI idea pitching competition by presenting a platform for nurseries to help them reach more customers, improve their business, and contribute to education and green initiatives. Received valuable feedback from industry experts and mentors.", time: 'Jul 2026' },
+        { title: 'DeepTech DSA Bootcamp', desc: "Completed a national-level DeepTech DSA bootcamp from May 1 to May 30, covering advanced data structures, algorithms, problem-solving techniques, and real-world applications. Gained hands-on practice through coding challenges, contests, and expert-led sessions.", time: 'May 2026' },
+        { title: 'ML Forge', desc: "Built ML Forge, an all-in-one Python machine learning library that simplifies common ML workflows. It includes modules for data preprocessing, model training, evaluation, and visualization, making it a reusable and beginner-friendly toolkit for ML learners and developers.", time: 'May 2026' },
+        { title: 'SQLTown', desc: "Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation.", time: 'Apr 2026' },
+        { title: 'Udbhav Hackathon — AI SOS', desc: "Participated in the Udbhav Hackathon organised by the Computer Society of India (CSI). Built an AI-powered voice-activated SOS application with live GPS tracking and instant alerts to emergency contacts, focusing on user safety and quick response in critical situations.", time: 'Mar 2026' },
+        { title: 'S R K R Orator Championship', desc: "Reached the semi-finals of the SRKR Orator Championship, competing with talented speakers and developing my public speaking, analytical thinking, and presentation skills.", time: 'Mar 2026' },
+        { title: 'Skill Mela', desc: "Organised a two-day Skill Mela, a skill development programme featuring workshops on AI tools, DSA, Photoshop, GitHub, and vibe coding, along with cultural activities. Also served as a resource person, explaining different technical domains and guiding students on learning paths and career opportunities.", time: 'Feb 2026' },
+        { title: 'Jaitra', desc: "Contributed to organising Jaitra, the annual college sports fest, including event planning, coordination with teams, managing schedules, and on-ground support for various sports events. Helped in creating an engaging and energetic experience for participants.", time: 'Jan 2026' },
+        { title: 'HealNest', desc: "Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits.", time: 'Jan 2026' },
+        { title: 'Balotsavam', desc: "Organised and anchored Balotsavam, a college programme for children, aimed at giving them a platform to showcase their talents. Handled event planning, participant coordination, stage hosting, and overall execution, making it a memorable experience for both children and students.", time: 'Dec 2025' },
         { title: 'SIH Internal Hackathon – Jharkhand Tourism Platform', desc: "Selected in the Smart India Hackathon (SIH) internal hackathon, where our team developed a digital platform to promote Jharkhand's tourism by showcasing tourist places, itineraries, and local experiences using modern web technologies.", time: 'Sep 2025' },
         { title: 'SportConnect', desc: "Developed SportConnect, a platform that connects sports coaches and turf owners with players. Users can search for coaches, browse available turfs, book sessions, and manage schedules. Built to make sports access simpler and more organised for coaches and players.", time: 'Aug 2025' },
-        { title: 'Balotsavam', desc: "Organised and anchored Balotsavam, a college programme for children, aimed at giving them a platform to showcase their talents. Handled event planning, participant coordination, stage hosting, and overall execution, making it a memorable experience for both children and students.", time: 'Dec 2025' },
-        { title: 'HealNest', desc: "Developed HealNest, a youth mental wellness platform with features like mood tracking, daily journaling, guided wellness programmes, self-assessments, and personalised insights. The goal is to create a safe and supportive space for young people to build healthier mental habits.", time: 'Jan 2026' },
-        { title: 'Jaitra', desc: "Contributed to organising Jaitra, the annual college sports fest, including event planning, coordination with teams, managing schedules, and on-ground support for various sports events. Helped in creating an engaging and energetic experience for participants.", time: 'Jan 2026' },
-        { title: 'Skill Mela', desc: "Organised a two-day Skill Mela, a skill development programme featuring workshops on AI tools, DSA, Photoshop, GitHub, and vibe coding, along with cultural activities. Also served as a resource person, explaining different technical domains and guiding students on learning paths and career opportunities.", time: 'Feb 2026' },
-        { title: 'S R K R Orator Championship', desc: "Reached the semi-finals of the SRKR Orator Championship, competing with talented speakers and developing my public speaking, analytical thinking, and presentation skills.", time: 'Mar 2026' },
-        { title: 'Udbhav Hackathon — AI SOS', desc: "Participated in the Udbhav Hackathon organised by the Computer Society of India (CSI). Built an AI-powered voice-activated SOS application with live GPS tracking and instant alerts to emergency contacts, focusing on user safety and quick response in critical situations.", time: 'Mar 2026' },
-        { title: 'SQLTown', desc: "Building SQLTown, a gamified SQL learning platform with interactive queries, achievements, city-building progression, and interview-style challenges. Designed to make learning SQL fun, engaging, and practical for real-world and placement preparation.", time: 'Apr 2026' },
-        { title: 'ML Forge', desc: "Built ML Forge, an all-in-one Python machine learning library that simplifies common ML workflows. It includes modules for data preprocessing, model training, evaluation, and visualization, making it a reusable and beginner-friendly toolkit for ML learners and developers.", time: 'May 2026' },
-        { title: 'DeepTech DSA Bootcamp', desc: "Completed a national-level DeepTech DSA bootcamp from May 1 to May 30, covering advanced data structures, algorithms, problem-solving techniques, and real-world applications. Gained hands-on practice through coding challenges, contests, and expert-led sessions.", time: 'May 2026' },
-        { title: 'AI Idea Pitching', desc: "Won Second Prize in an AI idea pitching competition by presenting a platform for nurseries to help them reach more customers, improve their business, and contribute to education and green initiatives. Received valuable feedback from industry experts and mentors.", time: 'Jul 2026' },
-        { title: 'Hostel Management Platform', desc: "Developed a hostel management platform to streamline hostel operations including room allocation, student records, outing requests, complaint management, attendance tracking, and food menu handling. Built to improve communication between students and hostel administration.", time: 'Aug 2026' },
-        { title: 'SIH Internal Hackathon – Urban Platform', desc: "Participated in the Smart India Hackathon (SIH) internal hackathon, where our team developed an AI-powered urban intelligence platform to detect road issues and support urban problem resolution. Gained experience in teamwork, problem solving, and rapid prototyping.", time: 'Sep 2026' },
-        { title: 'Urban Intelligence Platform', desc: "Developed an AI-powered urban intelligence platform during a CSI-organised hackathon, using public transport buses as mobile sensing units to detect potholes, damaged roads, waterlogging, and other road issues. Integrated AI detection, GPS data, and an admin dashboard for incident management. Won First Prize.", time: 'Sep 2026' },
-        { title: 'Mobile App Developer Intern', desc: "Working as a Mobile App Developer Intern at PYNYX Private Limited, contributing to production mobile applications, fixing real bugs, implementing new features, and learning how teams design, review, and release software in a professional environment.", time: 'Sep 2026 → Present' }
+        { title: 'Vedic Vision 2K25', desc: "Volunteered and participated in Vedic Vision 2K25, a national-level hackathon with nearly 500 participants. Supported event coordination, participant onboarding, scheduling, and on-ground operations, and also networked with students, mentors, and industry experts.", time: '2025' },
+        { title: 'YES+ Program', desc: "Completed the YES+ personal development program through the PAIE Cell, which focused on communication, leadership, confidence building, critical thinking, teamwork, and real-world skill development through workshops and hands-on activities.", time: '2025' },
+        { title: 'TCS Drive Volunteer', desc: "Volunteered during a TCS recruitment drive, assisting with candidate registration, documentation, venue management, and coordination with the TCS team. Gained exposure to large-scale hiring processes and developed teamwork, communication, and organizational skills.", time: '2024' }
       ];
       var PAGE_SIZE = 10;
       var page = 0;
